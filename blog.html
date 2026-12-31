@@ -1,442 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>evildojo.com | blog</title>
-<meta name="keywords" content="ai, artificial, bell, blog, bug bounty, code, coder, coders, coding, computer, ctf, cyberpunk, cybersecurity, darkmage, evildojo, game, gamedev, gamer, games, gaming, hacker story, hackers, hacking, hacks, indie game, infosec, intelligence, japanese, jrpg, michael, mike, netsec, network security, pentesting, portfolio, program, programmer, programmers, programming, programs, raylib, resume, rpg, science, security, static site, tech, technology, video" />
-<!-- bootstrap css version 5 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="darkmage of evildojo" />
-<link href="bootstrap.min.css" rel="stylesheet">
-<style>
-:root {
-    --site-bg: #050505;
-    --panel-bg: #111111;
-    --panel-bg-strong: #171717;
-    --panel-border: #2f2f2f;
-    --panel-border-soft: #202020;
-    --text-main: #f1f1f1;
-    --text-muted: #9a9a9a;
-    --text-dim: #707070;
-    --link-base: #b9b9b9;
-    --link-hover: #93f5df;
-    --accent-cyan: #63d7d1;
-    --accent-green: #80d18d;
-    --shadow-glow: rgba(99, 215, 209, 0.15);
-}
-
-html {
-    scroll-behavior: smooth;
-    color-scheme: dark;
-}
-
-body {
-    min-height: 100vh;
-    margin: 0;
-    color: var(--text-main);
-    background:
-        radial-gradient(circle at top, rgba(99, 215, 209, 0.08), transparent 28%),
-        linear-gradient(180deg, #090909 0%, var(--site-bg) 22%, #020202 100%);
-    font-family: "JetBrains Mono", "Fira Code", "IBM Plex Mono", "Consolas", "Courier New", monospace;
-    line-height: 1.7;
-    letter-spacing: 0.01em;
-}
-
-.bg-black {
-    background-color: transparent !important;
-}
-
-.text-gray {
-    color: var(--text-muted) !important;
-}
-
-.navbar-black {
-    background-color: var(--panel-bg);
-    color: var(--text-muted);
-}
-
-body > .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1030;
-    padding: 0.8rem 0;
-    border-bottom: 1px solid var(--panel-border);
-    background:
-        linear-gradient(180deg, rgba(22, 22, 22, 0.96), rgba(10, 10, 10, 0.96)) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(12px);
-}
-
-.navbar > .container-fluid {
-    display: flex;
-    flex-wrap: wrap;
-    max-width: 1440px;
-    gap: 0.75rem;
-    align-items: flex-start;
-    padding-left: clamp(1rem, 2.4vw, 2rem);
-    padding-right: clamp(1rem, 2.4vw, 2rem);
-}
-
-.navbar-brand {
-    margin-right: 1.5rem;
-    color: #f5f5f5 !important;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-}
-
-.navbar-brand::before {
-    content: "[ ";
-    color: var(--accent-cyan);
-}
-
-.navbar-brand::after {
-    content: " ]";
-    color: var(--accent-green);
-}
-
-.navbar-toggler {
-    border: 1px solid var(--panel-border) !important;
-    border-radius: 0.35rem;
-    padding: 0.45rem 0.6rem;
-    box-shadow: none !important;
-}
-
-.navbar-toggler:focus {
-    border-color: var(--accent-cyan) !important;
-    box-shadow: 0 0 0 0.2rem var(--shadow-glow) !important;
-}
-
-.navbar-collapse {
-    flex-basis: 100%;
-    min-width: 0;
-    width: 100%;
-}
-
-.navbar-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    width: 100%;
-}
-
-.nav-item {
-    min-width: 0;
-    margin: 0;
-}
-
-.nav-link {
-    position: relative;
-    display: block;
-    padding: 0.5rem 0.75rem !important;
-    color: var(--text-muted) !important;
-    border: 1px solid transparent;
-    border-radius: 0.35rem;
-    font-size: 0.92rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
-}
-
-.nav-link:hover,
-.nav-link:focus {
-    color: var(--text-main) !important;
-    border-color: var(--panel-border);
-    background-color: rgba(255, 255, 255, 0.03);
-    transform: translateY(-1px);
-}
-
-.nav-link.active,
-.nav-link[aria-current="page"] {
-    color: #ffffff !important;
-    border-color: rgba(99, 215, 209, 0.35);
-    background:
-        linear-gradient(180deg, rgba(99, 215, 209, 0.14), rgba(255, 255, 255, 0.02));
-    box-shadow: inset 0 0 0 1px rgba(99, 215, 209, 0.08);
-}
-
-hr {
-    max-width: min(1440px, calc(100% - 2rem));
-    margin: 0 auto;
-    border: 0;
-    border-top: 1px solid var(--panel-border);
-    opacity: 1;
-}
-
-#container {
-    width: min(100%, 1080px);
-    margin: 0 auto;
-    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem) 4rem;
-}
-
-#container > :first-child {
-    margin-top: 0;
-}
-
-#container > h1,
-#container > h2,
-#container > h3 {
-    position: relative;
-    margin-top: 0;
-    padding: 1rem 1.1rem;
-    border: 1px solid var(--panel-border);
-    border-left: 4px solid var(--accent-cyan);
-    background:
-        linear-gradient(90deg, rgba(99, 215, 209, 0.12), rgba(255, 255, 255, 0.02) 24%, rgba(255, 255, 255, 0) 100%);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-}
-
-h1, h2, h3, h4, h5, h6 {
-    color: #fafafa;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.3;
-    text-transform: uppercase;
-}
-
-h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-}
-
-h2 {
-    font-size: clamp(1.55rem, 3.6vw, 2.4rem);
-}
-
-h3 {
-    font-size: clamp(1.2rem, 2.8vw, 1.6rem);
-}
-
-p, li {
-    color: var(--text-main);
-    font-size: 1rem;
-}
-
-p,
-ul,
-ol,
-pre,
-table,
-blockquote {
-    margin-bottom: 1.4rem;
-}
-
-ul,
-ol {
-    padding-left: 1.4rem;
-}
-
-li + li {
-    margin-top: 0.35rem;
-}
-
-strong,
-b {
-    color: #ffffff;
-}
-
-a {
-    color: var(--link-base);
-    text-decoration-color: rgba(99, 215, 209, 0.35);
-    text-underline-offset: 0.16em;
-    transition: color 140ms ease, text-decoration-color 140ms ease;
-}
-
-a:hover,
-a:focus {
-    color: var(--link-hover);
-    text-decoration-color: var(--link-hover);
-}
-
-code,
-pre,
-kbd,
-samp {
-    font-family: "JetBrains Mono", "Fira Code", "IBM Plex Mono", "Consolas", monospace;
-}
-
-code {
-    padding: 0.15rem 0.35rem;
-    color: #d8fff7;
-    background-color: rgba(99, 215, 209, 0.1);
-    border: 1px solid rgba(99, 215, 209, 0.15);
-    border-radius: 0.25rem;
-}
-
-pre {
-    overflow-x: auto;
-    padding: 1rem 1.1rem;
-    color: #f3f3f3;
-    background-color: var(--panel-bg);
-    border: 1px solid var(--panel-border);
-    border-left: 4px solid var(--accent-green);
-    border-radius: 0.35rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-}
-
-pre code {
-    padding: 0;
-    color: inherit;
-    background: transparent;
-    border: 0;
-}
-
-blockquote {
-    padding: 1rem 1.25rem;
-    color: #d8d8d8;
-    background: linear-gradient(90deg, rgba(128, 209, 141, 0.08), rgba(255, 255, 255, 0.02));
-    border: 1px solid var(--panel-border);
-    border-left: 4px solid var(--accent-green);
-}
-
-img,
-svg,
-video {
-    max-width: 100%;
-    height: auto;
-    border: 1px solid var(--panel-border-soft);
-}
-
-table {
-    width: 100%;
-    display: block;
-    overflow-x: auto;
-    border-collapse: collapse;
-    background-color: var(--panel-bg);
-    border: 1px solid var(--panel-border);
-}
-
-th,
-td {
-    padding: 0.8rem 0.95rem;
-    border: 1px solid var(--panel-border-soft);
-}
-
-th {
-    color: #ffffff;
-    background-color: var(--panel-bg-strong);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-}
-
-tr:nth-child(even) td {
-    background-color: rgba(255, 255, 255, 0.02);
-}
-
-footer {
-    border-top: 1px solid var(--panel-border);
-    background:
-        linear-gradient(180deg, rgba(18, 18, 18, 0.98), rgba(8, 8, 8, 0.98)) !important;
-}
-
-footer p,
-footer a {
-    color: var(--text-muted) !important;
-}
-
-footer a:hover,
-footer a:focus {
-    color: var(--link-hover) !important;
-}
-
-@media (max-width: 991.98px) {
-    body > .navbar {
-        padding-top: 0.7rem;
-        padding-bottom: 0.7rem;
-    }
-
-    .navbar-collapse {
-        margin-top: 0.85rem;
-        padding-top: 0.85rem;
-        border-top: 1px solid var(--panel-border);
-    }
-
-    .navbar-nav {
-        width: 100%;
-        gap: 0.25rem;
-    }
-
-    .nav-link {
-        padding: 0.7rem 0.8rem !important;
-    }
-}
-
-@media (max-width: 767.98px) {
-    .navbar-brand {
-        font-size: 0.95rem;
-        letter-spacing: 0.16em;
-    }
-
-    #container {
-        padding-bottom: 3rem;
-    }
-
-    #container > h1,
-    #container > h2,
-    #container > h3 {
-        padding: 0.85rem 0.9rem;
-    }
-}
-</style>
-<!-- end style.html -->
-
-
+<title>evildojo.com | blog</title>
+<meta name="description" content="darkmage&#x27;s blog.">
+<meta name="author" content="darkmage">
+<link rel="canonical" href="https://www.evildojo.com/blog.html">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="evildojo.com RSS" href="/rss.xml">
+<link rel="stylesheet" href="/style.css">
 
 <!-- open graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="evildojo.com">
-<meta property="og:image" content="https://www.evildojo.com/dm.png">
 <meta property="og:title" content="blog">
-<meta property="og:description" content="darkmage's blog">
-<!-- end open graph -->
+<meta property="og:description" content="darkmage&#x27;s blog.">
+<meta property="og:url" content="https://www.evildojo.com/blog.html">
+<meta property="og:image" content="https://www.evildojo.com/img/dm.png">
 
-<!-- twitter card -->
+<!-- twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@evildojo666">
 <meta name="twitter:creator" content="@evildojo666">
-<meta name="twitter:image" content="https://www.evildojo.com/dm.png">
 <meta name="twitter:title" content="blog">
-<meta name="twitter:description" content="darkmage's blog">
-<!-- end twitter card -->
-
+<meta name="twitter:description" content="darkmage&#x27;s blog.">
+<meta name="twitter:image" content="https://www.evildojo.com/img/dm.png">
 </head>
-<body class="bg-black text-white">
-<nav class="navbar navbar-expand-lg navbar-dark">
-<div class="container-fluid">
-<a target="_blank" class="navbar-brand" href="https://www.evildojo.com">evildojo.com</a>
-<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
-<span class="navbar-toggler-icon"></span>
-</button>
-<div class="collapse navbar-collapse" id="navbarTogglerDemo02">
-<ul class="navbar-nav me-auto mb-2 mb-lg-0">
-<li class="nav-item"><a target="_blank" class="nav-link active" aria-current="page" href="https://www.evildojo.com">Home</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://evildojo.itch.io">itch.io</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://www.youtube.com/@evildojo666">Youtube</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://www.twitch.tv/evildojo666">Twitch</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://x.com/evildojo666">X</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://discord.gg/eKmQhJEdxy">Discord</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://www.linkedin.com/in/darkmage">LinkedIn</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://www.github.com/mikedesu">Github</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://bugcrowd.com/darkmagex6">Bugcrowd</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://www.patreon.com/evildojo666">Patreon</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://www.teepublic.com/user/evildojo666">Buy T-shirts</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://paypal.me/darkmage">PayPal</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://ko-fi.com/evildojo666">Ko-fi</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://m.do.co/c/47d099644937">Free $200 for VPS</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://open.spotify.com/artist/5XYBXQ4noDhkXk32Bv6fWn">Spotify</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://soundcloud.com/darkmagex6">Soundcloud</a></li>
-<li class="nav-item"><a target="_blank" class="nav-link" href="https://keybase.io/darkmage">Keybase</a></li>
+<body>
+<header class="site-head">
+  <a class="wordmark" href="/index.html">evildojo</a>
+  <div class="tagline">security &middot; gamedev &middot; noise</div>
+  <nav class="nav" aria-label="Site navigation">
+    <a class="nav-link" href="/index.html">home</a>
+    <a class="nav-link active" aria-current="page" href="/blog.html">blog</a>
+    <a class="nav-link" href="/resume.html">resume</a>
+    <a class="nav-link" href="/in-memoriam.html">in memoriam</a>
+    <a class="nav-link" href="/about.html">about</a>
+    <a class="nav-link nav-rss" href="/rss.xml">rss</a>
+  </nav>
+</header>
 
-</div>
-</div>
-</nav>
-<noscript><div style="text-align:center;padding:0.5rem;color:var(--text-muted);font-size:0.85rem;">Enable JavaScript for full site navigation.</div></noscript>
-<hr/>
-<div id="container">
-<!-- end style.html -->
+<hr class="rule">
 
+<main class="container">
 <h1 id="blog">Blog</h1>
+<p class="empty-note">no posts published yet. run <code>./build.py --new-post "Title"</code> to start one.</p>
+
+<h2 id="archive">Archive</h2>
 <ul>
 <li>2023-06-17
 <ul>
@@ -444,7 +56,7 @@ footer a:focus {
 </ul></li>
 <li>2023-06-05
 <ul>
-<li><a target="_blank" href="https://www.evildojo.com/hanky.html">hanky &lt;3</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://www.evildojo.com/hanky.html">hanky &lt;3</a></li>
 </ul></li>
 <li>2021-06-06
 <ul>
@@ -453,37 +65,37 @@ footer a:focus {
 <ul>
 <li>Hacking
 <ul>
-<li><a
-href="https://thugcrowd.com/notes/20210126.html">https://thugcrowd.com/notes/20210126.html</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://thugcrowd.com/notes/20210126.html"><a target="_blank" rel="noopener noreferrer" href="https://thugcrowd.com/notes/20210126.html">https://thugcrowd.com/notes/20210126.html</a></a></li>
 <li>Finally got around to reading this tab on my phone:
 <ul>
-<li><a target="_blank" href="https://n0.lol/encmute/">https://n0.lol/encmute/</a></li>
-<li><strong>tl;dr</strong> base64 payloads in requests can be mutated to
-get past firewalls.</li>
-<li>shoutouts to sinned aka Dennis Moran, who told me to get to hacking
-on firewalls like, years before I actually did. Dude got 2 of my bitcoin
-before dipping out on life, RIP. Your spirit lives on.</li>
-<li><a
-href="https://github.com/netspooky/b64mute">https://github.com/netspooky/b64mute</a></li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://n0.lol/encmute/"><a target="_blank" rel="noopener noreferrer" href="https://n0.lol/encmute/">https://n0.lol/encmute/</a></a></li>
+<li><strong>tl;dr</strong> base64 payloads in requests can be mutated to get past firewalls.</li>
+<li>shoutouts to sinned aka Dennis Moran, who told me to get to hacking on firewalls like, years before I actually did. Dude got 2 of my bitcoin before dipping out on life, RIP. Your spirit lives on.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/netspooky/b64mute"><a target="_blank" rel="noopener noreferrer" href="https://github.com/netspooky/b64mute">https://github.com/netspooky/b64mute</a></a></li>
 </ul></li>
 </ul></li>
 </ul></li>
 </ul></li>
 </ul>
 
-</div> <!-- end of container -->
-<hr/>
-<footer class="py-3">
-<div class="container-fluid text-center">
-<p class="mb-0">Copyright &copy; 2013-2026
-<a target="_blank" href="https://evildojo.com">evildojo.com</a> |
-darkmage |
-Mike Bell |
-Michael Steven Bell Jr. All Rights Reserved.
-</p>
-</div>
+</main>
+
+<footer class="site-foot">
+  <nav class="social" aria-label="External links">
+    <a target="_blank" rel="noopener noreferrer" href="https://www.github.com/mikedesu">github</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://bugcrowd.com/darkmagex6">bugcrowd</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://evildojo.itch.io">itch.io</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@evildojo666">youtube</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.twitch.tv/evildojo666">twitch</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://x.com/evildojo666">x</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://discord.gg/eKmQhJEdxy">discord</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/darkmage">linkedin</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://keybase.io/darkmage">keybase</a>
+    <a href="/rss.xml">rss</a>
+  </nav>
+  <p class="copyright">
+    &copy; 2013-2026 <a href="/index.html">evildojo.com</a> &middot; darkmage &middot; Mike Bell. All Rights Reserved.
+  </p>
 </footer>
-<script src="bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
 </body>
 </html>
-
