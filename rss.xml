@@ -5,6 +5,13 @@
   <link>https://www.evildojo.com/</link>
   <atom:link href="https://www.evildojo.com/rss.xml" rel="self" type="application/rss+xml"/>
   <description>security research, game development, Wii homebrew, noise.</description>
-  <lastBuildDate>Thu, 31 Dec 2026 07:40:14 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 23:07:26 +0000</lastBuildDate>
+  <item>
+    <title>Year-End 2026: What I Built With AI This Year</title>
+    <link>https://www.evildojo.com/posts/year-end-2026.html</link>
+    <guid isPermaLink="true">https://www.evildojo.com/posts/year-end-2026.html</guid>
+    <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Over $20k in bug bounties since June, neural nets clearing DOOM and Pokemon Yellow on a 2006 Wii, indie 3D games, sovereign local AI tooling, and a brand-new site.</description>
+  </item>
 </channel>
 </rss>
